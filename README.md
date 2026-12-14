@@ -11,13 +11,14 @@ works" page is still to come.
 
 - **Play the night** from 7 PM to 3 AM Eastern (Play, ◀ ▶, the slider, or the ← → keys), then a
   last **Final count** step.
-- **Switch the needle** between how it ran on election night and a revised version built after
-  the night (heavier-tailed probabilities, a 99% cap, a guard for higher-than-expected turnout).
 - **Pick any race** for its county table, vote-share chart and benchmarks; sort counties by
   demographic traits.
 
-Races entered by hand on the night are shown as typed, with the stretches between saves filled in
-and labeled "reconstructed".
+The needle shown is the version revised after the night (heavier-tailed probabilities, a 99%
+cap, a guard for higher-than-expected turnout), rerun on the night's data. Each race's starting
+polling average is approximate: shifted by a small random amount (at most 0.3 points), so it
+doesn't reproduce any published average. Races entered by hand on the night are shown as typed,
+with the stretches between saves filled in and labeled "reconstructed".
 
 ## Viewing it
 

@@ -50,6 +50,8 @@ function cached(map, key, path) {
 /** Load the list of moments and start on the last one (the night's end). */
 export async function startReplay(onChange) {
   replay.index = await json(`${DATA}/index.json`);
+  // One needle only (the shared demo): use it, and the bar shows no switch.
+  if (!replay.index.settings[replay.setting]) replay.setting = Object.keys(replay.index.settings)[0];
   replay.position = replay.index.moments.length - 1;
   replay.onChange = onChange;
   document.addEventListener('keydown', (event) => {
@@ -172,7 +174,7 @@ function buildBar(element) {
         aria-label="Moment of the night" />
       <strong class="replay-time"></strong>
       <select data-act="speed" aria-label="Playback speed">${speeds}</select>
-      <label>Needle <select data-act="setting">${options}</select></label>
+      ${Object.keys(settings).length > 1 ? `<label>Needle <select data-act="setting">${options}</select></label>` : ''}
     </span>`;
   element.querySelector('[data-act="back"]').addEventListener('click', () => step(-1));
   element.querySelector('[data-act="next"]').addEventListener('click', () => step(1));
@@ -187,7 +189,7 @@ function buildBar(element) {
     replay.speed = Number(event.target.value);
     tick();
   });
-  element.querySelector('[data-act="setting"]').addEventListener('change', (event) => {
+  element.querySelector('[data-act="setting"]')?.addEventListener('change', (event) => {
     replay.setting = event.target.value;
     replay.onChange();
   });
